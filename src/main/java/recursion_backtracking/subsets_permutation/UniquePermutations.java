@@ -22,30 +22,32 @@ package recursion_backtracking.subsets_permutation;
 import java.util.*;
 
 public class UniquePermutations {
-    private final List<List<Integer>> ans = new ArrayList<>();
-    private boolean[] used;
     public List<List<Integer>> permuteUnique(int[] nums) {
-        used = new boolean[nums.length];
+        List<List<Integer>> ans = new ArrayList<>();
+        int n = nums.length;
+        boolean[] used = new boolean[n];
         Arrays.sort(nums);
-        generateUniquePermutations(new ArrayList<>(), used, nums);
+        helper(used, new ArrayList<Integer>(), ans, nums);
         return ans;
     }
 
-    private void generateUniquePermutations(List<Integer> curr, boolean[] used, int[] nums){
-        if(curr.size() == nums.length){
-            ans.add(new ArrayList<>(curr));
+    private void helper(boolean[] used, List<Integer> path, List<List<Integer>> ans, int[] nums){
+        if(path.size() == nums.length){
+            ans.add(new ArrayList<>(path));
             return;
         }
 
         for(int i=0; i<nums.length; i++){
-            if(used[i] ||  (i > 0 && nums[i] == nums[i-1] && !used[i-1])){
+            if(used[i]) continue;
+            if(i > 0 && nums[i] == nums[i - 1] && !used[i - 1]){
                 continue;
             }
+
             used[i] = true;
-            curr.add(nums[i]);
-            generateUniquePermutations(curr, used, nums);
+            path.add(nums[i]);
+            helper(used, path, ans, nums);
             used[i] = false;
-            curr.removeLast();
+            path.remove(path.size() - 1);
         }
     }
 }
