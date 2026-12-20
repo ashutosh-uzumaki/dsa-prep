@@ -23,24 +23,24 @@ public class Permutations {
     private final List<List<Integer>> ans = new ArrayList<>();
     private boolean[] used;
     public List<List<Integer>> permute(int[] nums) {
-        used = new boolean[nums.length];
-        generatePermutations(new ArrayList<>(), used, nums);
+        List<List<Integer>> ans = new ArrayList<>();
+        int n = nums.length;
+        boolean[] used = new boolean[n];
+        helper(used, new ArrayList<>(), ans, nums);
         return ans;
     }
 
-    private void generatePermutations(List<Integer> curr, boolean[] used, int[] nums){
-        if(curr.size() == nums.length){
-            ans.add(new ArrayList<>(curr));
+    private void helper(boolean[] used, List<Integer> path, List<List<Integer>> ans, int[] nums) {
+        if (path.size() == nums.length) {
+            ans.add(new ArrayList<>(path));
             return;
         }
-
-        for(int i=0; i<nums.length; i++){
-            if(used[i])continue;
-
+        for (int i = 0; i < nums.length; i++) {
+            if (used[i]) continue;
             used[i] = true;
-            curr.add(nums[i]);
-            generatePermutations(curr, used, nums);
-            curr.removeLast();
+            path.add(nums[i]);
+            helper(used, path, ans, nums);
+            path.remove(path.size() - 1);
             used[i] = false;
         }
     }
